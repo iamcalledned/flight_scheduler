@@ -1,0 +1,21 @@
+{
+    "manifest_version": 3,
+    "name": "Pilot/Plane Schedule Matcher",
+    "version": "1.0",
+    "description": "Finds overlapping 2-hour slots for preferred aircraft and instructors.",
+    "action": {
+        "default_title": "Schedule Matcher",
+        "default_popup": "popup.html"
+    },
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "storage"
+    ],
+    "host_permissions": [
+        "https://ha.kal-soft.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    }
+}

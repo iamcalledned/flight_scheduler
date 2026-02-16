@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Schedule Matcher</title>
+    <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Flight Schedule Matcher</h1>
+        <p class="subtitle">Pick your planes and instructors, then find open time windows.</p>
+
+        <section>
+            <label>Location ID</label>
+            <input id="location" type="text" placeholder="23" />
+            <small>Leave as 23 for Norwood unless you need another location.</small>
+        </section>
+
+        <section class="row">
+            <div>
+                <label>Start Date (tomorrow or later)</label>
+                <input id="startDate" type="date" />
+            </div>
+            <div>
+                <label>End Date (auto)</label>
+                <input id="endDate" type="date" disabled />
+            </div>
+        </section>
+
+        <section class="row">
+            <div>
+                <label>Min Hours (5 blocks = 2.5 hrs)</label>
+                <input id="minHours" type="number" min="0.5" step="0.5" />
+            </div>
+            <div>
+                <label>Latest Start (24h)</label>
+                <input id="latestStart" type="time" />
+            </div>
+            <div>
+                <label>Weekday Earliest (24h)</label>
+                <input id="weekdayEarliest" type="time" />
+            </div>
+        </section>
+
+        <section class="row">
+            <label class="checkbox">
+                <input id="enforceLatest" type="checkbox" />
+                Enforce latest start time
+            </label>
+            <label class="checkbox">
+                <input id="enforceWeekday" type="checkbox" />
+                Enforce weekday earliest start
+            </label>
+        </section>
+
+        <section>
+            <label>Aircraft (one per line: Name,ID)</label>
+            <textarea id="planes" rows="5" placeholder="N369TW 72S,172"></textarea>
+        </section>
+
+        <section>
+            <label>Instructors (one per line: Name,ID)</label>
+            <textarea id="instructors" rows="5" placeholder="Zachary K.,5196"></textarea>
+        </section>
+
+        <section class="row">
+            <div>
+                <label>Scan Days (max)</label>
+                <input id="displayDays" type="number" min="1" step="1" />
+                <small>We always scan the full number of days starting tomorrow.</small>
+            </div>
+        </section>
+
+        <section class="row actions">
+            <button id="save">Save</button>
+            <button id="reset" type="button">Reset Defaults</button>
+            <button id="run" class="primary">Run on Schedule Page</button>
+        </section>
+
+        <p id="status" class="status"></p>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
